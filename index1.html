@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cleaning Calculator</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;padding:16px;color:#222}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+button{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none;background:#2c7be5;color:#fff;font-size:16px}
+button.secondary{background:#eef2f5;color:#222}
+select,input,textarea{width:100%;padding:10px;margin-top:6px;border:1px solid #d7dde5;border-radius:8px;box-sizing:border-box;font-size:16px}
+h1{margin:0 0 10px 0;font-size:24px}
+h2{margin:10px 0;font-size:18px}
+.result{font-size:22px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.small{font-size:14px;color:#666}
+.summary{line-height:1.7}
+.highlight{font-weight:bold}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Cleaning Calculator</h1>
+  <div class="small">£25/hour • Smart pricing • £5 first clean discount</div>
+</div>
+
+<div class="card">
+  <h2>Client details</h2>
+  <label>Frequency
+    <select id="frequency" onchange="update()">
+      <option value="weekly">Weekly</option>
+      <option value="fortnightly">Fortnightly</option>
+    </select>
+  </label>
+
+  <label>Clean type
+    <select id="cleanType" onchange="update()">
+      <option value="light">Light clean</option>
+      <option value="standard">Standard clean</option>
+      <option value="deep">Deep clean</option>
+    </select>
+  </label>
+
+  <label>Kitchen size
+    <select id="kitchenSize" onchange="update()">
+      <option value="0">Standard</option>
+      <option value="0.25">Large</option>
+      <option value="0.5">Very large</option>
+    </select>
+  </label>
+</div>
+
+<div class="card">
+  <h2>Bedrooms</h2>
+  <div class="grid">
+    <button onclick="setBase(3,3)">3 Bed</button>
+    <button onclick="setBase(3.5,4)">4 Bed</button>
+    <button onclick="setBase(4,5)">5 Bed</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Bathrooms</h2>
+  <select id="bathrooms" onchange="update()">
+    <option value="1">1</option>
+    <option value="2">2 (+0.25h)</option>
+    <option value="3">3 (+0.5h)</option>
+    <option value="4">4 (+0.75h)</option>
+  </select>
+</div>
+
+<div class="card">
+  <h2>Extras</h2>
+  <div class="grid">
+    <button class="secondary" onclick="addExtra(0.25)">Utility</button>
+    <button class="secondary" onclick="addExtra(0.25)">Extra Room</button>
+    <button class="secondary" onclick="addExtra(0.25)">Pet</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Results</h2>
+  <div>Hours: <span id="hours" class="result">0</span></div>
+  <div>Price: £<span id="price" class="result">0</span></div>
+  <div>First Clean: £<span id="first" class="result">0</span></div>
+  <div>After £5 Off: £<span id="discount" class="result">0</span></div>
+</div>
+
+<script>
+let base=0, extras=0;
+
+function setBase(h){base=h;update();}
+function addExtra(h){extras+=h;update();}
+
+function bath(){
+let b=document.getElementById("bathrooms").value;
+if(b==2)return .25;
+if(b==3)return .5;
+if(b==4)return .75;
+return 0;
+}
+
+function update(){
+let raw = base + bath() + extras + parseFloat(kitchenSize.value);
+
+let hours = raw * 0.75;
+
+let price = Math.round((hours*25)/5)*5;
+let first = Math.round(((hours+0.5)*25)/5)*5;
+let discount = first - 5;
+
+document.getElementById("hours").innerText = hours.toFixed(1);
+document.getElementById("price").innerText = price;
+document.getElementById("first").innerText = first;
+document.getElementById("discount").innerText = discount;
+}
+</script>
+
+</body>
+</html>
